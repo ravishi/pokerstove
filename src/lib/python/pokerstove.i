@@ -12,10 +12,8 @@
 // * PokerEvaluationTables.h
 //
 // penum interfaces not yet supported
-// * CardDistribution.h
-// * Odometer.h
-// * PartitionEnumerator.h
-// * ShowdownEnumerator.h
+// * Odometer.h (internal use only)
+// * PartitionEnumerator.h (internal use only)
 
 %{
 #include "pokerstove/peval/Rank.h"
@@ -30,6 +28,7 @@
 #include "pokerstove/peval/Holdem.h"
 #include "pokerstove/penum/SimpleDeck.hpp"
 #include "pokerstove/penum/CardDistribution.h"
+#include "pokerstove/penum/ShowdownEnumerator.h"
 %}
 
 %template(CardVector) std::vector<pokerstove::Card>;
@@ -51,6 +50,11 @@
 %include "pokerstove/peval/Holdem.h"
 %include "pokerstove/penum/SimpleDeck.hpp"
 %include "pokerstove/penum/CardDistribution.h"
+%include "pokerstove/penum/ShowdownEnumerator.h"
+
+// Vector templates must come after the class includes
+%template(CardDistributionVector) std::vector<pokerstove::CardDistribution>;
+%template(EquityResultVector) std::vector<pokerstove::EquityResult>;
 
 
 // support __repr__() with extension boilerplate
@@ -119,6 +123,20 @@ std::string __repr__()
 }
 
 %extend pokerstove::SimpleDeck {
+std::string __repr__()
+{
+    return $self->str();
+}
+}
+
+%extend pokerstove::CardDistribution {
+std::string __repr__()
+{
+    return $self->str();
+}
+}
+
+%extend pokerstove::EquityResult {
 std::string __repr__()
 {
     return $self->str();
